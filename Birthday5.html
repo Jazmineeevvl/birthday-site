@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mum 💛</title>
+
+<!-- Calligraphy Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* Sections */
+.section {
+    display: none;
+    height: 100vh;
+    text-align: center;
+    padding-top: 80px;
+    transition: opacity 1s ease;
+}
+#section1 { display: block; background: linear-gradient(135deg,#a0d8ef,#fff,#f9e79f); }
+#section2 { background: linear-gradient(135deg,#d4fc79,#96e6a1); }
+#section3 { background: linear-gradient(135deg,#fddb92,#d1fdff); }
+#section4 { background: linear-gradient(135deg,#89f7fe,#66a6ff); }
+
+/* Calligraphy */
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 90px;
+    color: gold;
+    text-shadow: 0 0 20px gold, 0 0 40px rgba(255,215,0,0.7);
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    font-size: 60px;
+    animation: rise 10s linear infinite;
+}
+@keyframes rise {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-120vh);}
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite;
+}
+@keyframes twinkle {
+    0%,100% {opacity:0;}
+    50% {opacity:1;}
+}
+
+/* Buttons */
+button {
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: none;
+    background: gold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Cake */
+.cake {
+    font-size: 150px;
+    animation: float 4s infinite;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: 0;
+    animation: fall 4s linear infinite;
+}
+@keyframes fall {
+    to {transform: translateY(100vh) rotate(360deg);}
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎈 INTRO -->
+<div id="section1" class="section">
+    <div class="title">Happy Birthday Mum</div>
+
+    <script>
+    // Balloons
+    for(let i=0;i<25;i++){
+        let b=document.createElement("div");
+        b.className="balloon";
+        b.innerHTML="🎈";
+        b.style.left=Math.random()*100+"vw";
+        b.style.animationDuration=(8+Math.random()*4)+"s";
+        document.body.appendChild(b);
+    }
+
+    // Sparkles
+    for(let i=0;i<60;i++){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        document.body.appendChild(s);
+    }
+    </script>
+
+    <button onclick="nextSection(2)">Next ✨</button>
+</div>
+
+<!-- 🙏 PRAYER -->
+<div id="section2" class="section">
+    <h2 style="font-family:'Great Vibes';font-size:50px;">A Prayer for You</h2>
+
+    <p style="width:70%;margin:auto;font-size:18px;">
+    As you step into this new chapter, may your heart be filled with peace and your days with quiet joy.
+    May every moment bring you closer to the happiness you truly deserve. May strength find you when you need it,
+    and may love surround you in ways both big and small.
+
+    May your path be guided with wisdom, and may every step you take lead you toward something beautiful.
+    Through every challenge, may you rise with grace, and through every blessing, may you feel deep gratitude.
+
+    May laughter always live in your home, and may your heart always feel safe, warm, and appreciated.
+    May your dreams continue to grow, and may your efforts bring you fulfillment and peace.
+
+    And above all, may you always remember how deeply you are loved and valued. 💛
+    </p>
+
+    <button onclick="confetti()">Amen ✨</button><br>
+    <button onclick="nextSection(3)">Continue 💫</button>
+</div>
+
+<!-- 🎂 CAKE -->
+<div id="section3" class="section">
+    <h2 style="font-family:'Great Vibes';font-size:50px;">Make a Wish</h2>
+
+    <audio autoplay loop>
+        <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+    </audio>
+
+    <div id="cakeArea">
+        <div class="cake">🎂🕯️🕯️🕯️🕯️🕯️</div>
+        <p>Make a wish… then blow 💨</p>
+    </div>
+
+    <button onclick="blow()">Blow Candles 💛</button>
+</div>
+
+<!-- 💖 FINAL -->
+<div id="section4" class="section">
+    <h1 style="font-family:'Great Vibes';font-size:90px;color:gold;">
+        Mum Florah
+    </h1>
+
+    <p style="font-family:'Great Vibes';font-size:40px;">
+        From your wonderful daughters 💛
+    </p>
+
+    <p style="font-size:22px;">Tasha & Shiru</p>
+</div>
+
+<script>
+function nextSection(n){
+    document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+    document.getElementById('section'+n).style.display='block';
+}
+
+function confetti(){
+    for(let i=0;i<120;i++){
+        let c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=['gold','white','#ffd700'][Math.floor(Math.random()*3)];
+        document.body.appendChild(c);
+    }
+}
+
+function blow(){
+    document.getElementById("cakeArea").innerHTML =
+    "<div class='cake'>🎂✨</div><p>Wish granted 💛</p>";
+    setTimeout(()=>nextSection(4),2000);
+}
+</script>
+
+</body>
+</html>+
